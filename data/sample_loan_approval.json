@@ -1,0 +1,72 @@
+{
+  "process": "Loan Approval Decision System",
+  "version": "1.0",
+  "rules": [
+    {
+      "step": 1,
+      "name": "Credit Score Check",
+      "if": "credit_score > 750",
+      "then": "Mark as Pre-Approved",
+      "else_if": "credit_score >= 650",
+      "else_if_action": "Flag for Manual Review",
+      "else": "Auto-Reject",
+      "next_on_approve": "step_2",
+      "next_on_review": "step_manual",
+      "next_on_reject": "send_rejection_notice"
+    },
+    {
+      "step": 2,
+      "name": "Debt-to-Income Ratio",
+      "if": "dti_ratio < 0.36",
+      "then": "Pass DTI Check",
+      "else": "Flag for Review",
+      "next_on_pass": "step_3",
+      "next_on_flag": "step_manual"
+    },
+    {
+      "step": 3,
+      "name": "Employment Verification",
+      "if": "employment_status == 'employed' AND tenure_years >= 2",
+      "then": "Verified",
+      "else": "Request Additional Documents",
+      "next_on_verified": "step_4",
+      "next_on_request": "wait_for_docs"
+    },
+    {
+      "step": 4,
+      "name": "Collateral Assessment",
+      "if": "loan_amount <= 0.8 * property_value",
+      "then": "Collateral Sufficient",
+      "else": "Collateral Insufficient",
+      "next_on_sufficient": "final_approval",
+      "next_on_insufficient": "step_manual"
+    },
+    {
+      "step": "step_manual",
+      "name": "Manual Underwriter Review",
+      "if": "underwriter_decision == 'approve'",
+      "then": "Conditionally Approved",
+      "else": "Final Rejection",
+      "next_on_approve": "final_approval",
+      "next_on_reject": "send_rejection_notice"
+    },
+    {
+      "step": "final_approval",
+      "name": "Loan Disbursement",
+      "actions": [
+        "Generate loan agreement",
+        "Send approval notification",
+        "Schedule disbursement within 3 business days"
+      ]
+    },
+    {
+      "step": "send_rejection_notice",
+      "name": "Rejection Notification",
+      "actions": [
+        "Send rejection letter with reason code",
+        "Provide re-application eligibility date",
+        "Offer credit counseling resources"
+      ]
+    }
+  ]
+}

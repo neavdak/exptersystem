@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────
+# Offline Expert System — Python Dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────
+
+# UI
+streamlit>=1.35.0
+streamlit-mermaid>=0.2.0        # Renders Mermaid.js diagrams inside Streamlit
+
+# LLM & RAG
+langchain>=0.2.0
+langchain-community>=0.2.0
+ollama>=0.2.0                   # Python client for local Ollama REST API
+
+# Vector Store (local, no server needed)
+chromadb>=0.5.0
+
+# Local Embeddings (downloads ~90 MB model once, then offline)
+sentence-transformers>=3.0.0
+
+# Data handling
+pandas>=2.2.0
+
+# Optional: Graphviz backend
+graphviz>=0.20.1
+
+# Utilities
+python-dotenv>=1.0.0
+pypdf>=4.0.0                   # PDF text extraction
+

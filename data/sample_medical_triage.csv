@@ -1,0 +1,16 @@
+condition,threshold,action,next_step,priority
+Temperature,"> 39°C","Administer antipyretic","Proceed to blood test",HIGH
+Temperature,"<= 39°C and > 37.5°C","Monitor closely","Check every 30 minutes",MEDIUM
+Temperature,"<= 37.5°C","Normal range","Proceed to vitals check",LOW
+Blood Pressure,"> 140/90 mmHg","Alert physician immediately","Emergency protocol",CRITICAL
+Blood Pressure,"120-140/80-90 mmHg","Flag for review","Schedule follow-up",MEDIUM
+Blood Pressure,"< 120/80 mmHg","Normal range","Proceed to next check",LOW
+Oxygen Saturation,"< 90%","Administer oxygen immediately","ICU referral",CRITICAL
+Oxygen Saturation,"90-94%","Supplemental oxygen","Monitor every 15 minutes",HIGH
+Oxygen Saturation,">= 95%","Normal range","Discharge checklist",LOW
+Heart Rate,"> 100 bpm","Check for arrhythmia","ECG immediately",HIGH
+Heart Rate,"60-100 bpm","Normal range","Continue monitoring",LOW
+Heart Rate,"< 60 bpm","Check for bradycardia","Cardiologist consult",HIGH
+Pain Score,">= 8","Administer pain relief","Reassess in 20 minutes",HIGH
+Pain Score,"4-7","Non-opioid analgesic","Reassess in 45 minutes",MEDIUM
+Pain Score,"< 4","Patient education","Discharge planning",LOW

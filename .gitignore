@@ -1,0 +1,34 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Streamlit
+.streamlit/
+
+# Environment
+.env
+*.env
+
+# Vector store cache (re-generated on first run)
+chroma_db/
+
+# Generated output files
+*.png
+*.mmd
+test_out.png
+test/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

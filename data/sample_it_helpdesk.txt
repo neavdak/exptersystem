@@ -1,0 +1,57 @@
+IT HELPDESK TROUBLESHOOTING PLAYBOOK
+=====================================
+Domain: Network Connectivity Issues
+Version: 2.1
+
+--- STEP 1: Initial Contact ---
+IF the user reports "cannot connect to internet":
+  - Ask: Is the issue affecting one device or all devices?
+  IF only one device:
+    - Proceed to Step 2 (Single Device Troubleshooting)
+  IF all devices:
+    - Proceed to Step 5 (Network-Wide Issue)
+
+--- STEP 2: Single Device Troubleshooting ---
+IF the affected device is Windows:
+  - Run: ipconfig /release then ipconfig /renew
+  - IF issue resolves: Close ticket, log as "DHCP lease expired"
+  - IF issue persists: Proceed to Step 3
+IF the affected device is Mac/Linux:
+  - Run: sudo dhclient -r then sudo dhclient
+  - IF issue resolves: Close ticket
+  - IF issue persists: Proceed to Step 3
+
+--- STEP 3: Driver and Adapter Check ---
+  - Check Device Manager for red/yellow flags on network adapter
+  IF driver error found:
+    - Uninstall and reinstall network adapter driver
+    - IF issue resolves: Close ticket, log as "Driver corruption"
+    - IF issue persists: Proceed to Step 4
+  IF no driver error:
+    - Proceed to Step 4
+
+--- STEP 4: Escalation — Single Device ---
+  - Assign ticket to Level 2 Support
+  - Include: device model, OS version, IP config dump, driver logs
+  - Target resolution: 4 business hours
+  - Notify user of escalation via email
+
+--- STEP 5: Network-Wide Issue ---
+  - Check physical connections: modem, router, switches
+  IF any device shows amber/red LED:
+    - Power cycle: modem OFF 30s → router OFF 30s → switches OFF 30s → power on in reverse
+    - Wait 2 minutes for full boot
+    - IF connectivity restored: Close ticket, log as "Physical layer reset"
+    - IF no change: Proceed to Step 6
+  IF all LEDs normal:
+    - Proceed to Step 6
+
+--- STEP 6: ISP Check ---
+  - Call ISP support line: Check for outage in area
+  IF ISP confirms outage:
+    - Log ETA from ISP
+    - Notify all affected users via email
+    - Set ticket to PENDING, auto-follow-up in 2 hours
+  IF no ISP outage:
+    - Escalate to Network Engineer with full packet capture
+    - Priority: P1 if > 10 users affected, P2 otherwise
